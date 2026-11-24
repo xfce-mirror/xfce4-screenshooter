@@ -18,12 +18,14 @@
  */
 
 #include "screenshooter-utils.h"
+#include "screenshooter-capture.h"
 
 #include <glib/gstdio.h>
 #include <libxfce4ui/libxfce4ui.h>
 
 #ifdef ENABLE_WAYLAND
 #include <gdk/gdkwayland.h>
+#include "screenshooter-clipboard-wayland.h"
 #endif
 
 /* Internals */
@@ -32,6 +34,64 @@
 
 static gboolean error_was_logged = FALSE;
 static gboolean interactive = FALSE;
+
+
+
+static gboolean clipboard_held = FALSE;
+static GMainLoop *clipboard_loop = NULL;
+
+
+
+static void
+cb_clipboard_get (GtkClipboard     *clipboard,
+                  GtkSelectionData *selection_data,
+                  guint             info,
+                  gpointer          owner)
+{
+  gtk_selection_data_set_pixbuf (selection_data, GDK_PIXBUF (owner));
+}
+
+
+
+static void
+cb_clipboard_released (gpointer data)
+{
+  clipboard_held = FALSE;
+  if (clipboard_loop != NULL)
+    g_main_loop_quit (clipboard_loop);
+}
+
+
+
+static void
+cb_clipboard_clear (GtkClipboard *clipboard,
+                    gpointer      owner)
+{
+  g_object_unref (owner);
+  cb_clipboard_released (NULL);
+}
+
+
+
+static void
+screenshooter_hold_clipboard (GtkClipboard *clipboard,
+                              GdkPixbuf    *screenshot)
+{
+  GtkTargetList *list = gtk_target_list_new (NULL, 0);
+  GtkTargetEntry *targets;
+  gint n_targets;
+
+  gtk_target_list_add_image_targets (list, 0, TRUE);
+  targets = gtk_target_table_new_from_list (list, &n_targets);
+  if (gtk_clipboard_set_with_owner (clipboard, targets, n_targets,
+                                    cb_clipboard_get, cb_clipboard_clear,
+                                    G_OBJECT (g_object_ref (screenshot))))
+    clipboard_held = TRUE;
+  else
+    g_object_unref (screenshot);
+  gtk_target_table_free (targets, n_targets);
+  gtk_target_list_unref (list);
+}
 
 
 
@@ -111,9 +171,46 @@ screenshooter_copy_to_clipboard (GdkPixbuf *screenshot)
   clipboard =
     gtk_clipboard_get_for_display (gdk_display_get_default(), GDK_SELECTION_CLIPBOARD);
 
+#ifdef ENABLE_WAYLAND
+  if (GDK_IS_WAYLAND_DISPLAY (gdk_display_get_default ()))
+    {
+      if (screenshooter_wayland_clipboard_set (screenshot, G_CALLBACK (cb_clipboard_released), NULL))
+        clipboard_held = TRUE;
+      else
+        screenshooter_hold_clipboard (clipboard, screenshot);
+      return;
+    }
+#endif
+
   gtk_clipboard_set_image (clipboard, screenshot);
 
   gtk_clipboard_store (clipboard);
+}
+
+
+
+gboolean
+screenshooter_can_copy_to_clipboard (void)
+{
+#ifdef ENABLE_WAYLAND
+  if (GDK_IS_WAYLAND_DISPLAY (gdk_display_get_default ()))
+    return TRUE;
+#endif
+  return gdk_display_supports_clipboard_persistence (gdk_display_get_default ());
+}
+
+
+
+void
+screenshooter_wait_for_clipboard (void)
+{
+  if (!clipboard_held)
+    return;
+
+  clipboard_loop = g_main_loop_new (NULL, FALSE);
+  g_main_loop_run (clipboard_loop);
+  g_main_loop_unref (clipboard_loop);
+  clipboard_loop = NULL;
 }
 
 
@@ -206,12 +303,10 @@ screenshooter_read_rc_file (const gchar *file, ScreenshotData *sd)
   sd->custom_action_command = last_custom_action_command;
 
   /* Under Wayland force FULLSCREEN region if a non supported region is loaded */
-#ifdef ENABLE_WAYLAND
-  if (GDK_IS_WAYLAND_DISPLAY (gdk_display_get_default ()) && sd->region == ACTIVE_WINDOW)
+  if (sd->region == ACTIVE_WINDOW && !screenshooter_can_capture_active_window ())
     {
       sd->region = FULLSCREEN;
     }
-#endif
 
   /* Check if the screenshot directory read from the preferences is valid */
   if (G_UNLIKELY (!screenshooter_is_directory_writable (sd->screenshot_dir)))

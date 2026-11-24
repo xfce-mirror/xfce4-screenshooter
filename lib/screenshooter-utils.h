@@ -25,6 +25,8 @@
 
 
 void       screenshooter_copy_to_clipboard        (GdkPixbuf      *screenshot);
+gboolean   screenshooter_can_copy_to_clipboard    (void);
+void       screenshooter_wait_for_clipboard       (void);
 void       screenshooter_read_rc_file             (const gchar    *file,
                                                    ScreenshotData *sd);
 void       screenshooter_write_rc_file            (const gchar    *file,

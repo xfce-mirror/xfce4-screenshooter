@@ -3,6 +3,8 @@ if enable_wayland
 
   protocols = {
     'wlr-screencopy-unstable-v1': wlr_protocols_pkgdatadir / 'unstable' / 'wlr-screencopy-unstable-v1.xml',
+    'wlr-foreign-toplevel-management-unstable-v1': wlr_protocols_pkgdatadir / 'unstable' / 'wlr-foreign-toplevel-management-unstable-v1.xml',
+    'wlr-data-control-unstable-v1': wlr_protocols_pkgdatadir / 'unstable' / 'wlr-data-control-unstable-v1.xml',
     'ext-foreign-toplevel-list-v1': wl_protocols_pkgdatadir / 'staging' / 'ext-foreign-toplevel-list' / 'ext-foreign-toplevel-list-v1.xml',
     'ext-image-capture-source-v1': wl_protocols_pkgdatadir / 'staging' / 'ext-image-capture-source' / 'ext-image-capture-source-v1.xml',
     'ext-image-copy-source-v1': wl_protocols_pkgdatadir / 'staging' / 'ext-image-copy-capture' / 'ext-image-copy-capture-v1.xml',

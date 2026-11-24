@@ -23,6 +23,8 @@
 
 #include <gdk/gdkwayland.h>
 #include <protocols/wlr-screencopy-unstable-v1-client.h>
+#include <protocols/wlr-foreign-toplevel-management-unstable-v1-client.h>
+#include <protocols/ext-foreign-toplevel-list-v1-client.h>
 #include <protocols/ext-image-capture-source-v1-client.h>
 #include <protocols/ext-image-copy-source-v1-client.h>
 #include <libxfce4util/libxfce4util.h>
@@ -44,8 +46,22 @@ typedef struct {
   struct zwlr_screencopy_manager_v1 *screencopy_manager;
   struct ext_output_image_capture_source_manager_v1 *output_image_capture_source_manager;
   struct ext_image_copy_capture_manager_v1 *image_copy_capture_manager;
+  struct zwlr_foreign_toplevel_manager_v1 *toplevel_manager;
+  struct ext_foreign_toplevel_list_v1 *toplevel_list;
+  struct ext_foreign_toplevel_image_capture_source_manager_v1 *toplevel_capture_manager;
+  GPtrArray *wlr_toplevels;
+  GPtrArray *ext_toplevels;
 }
 ClientData;
+
+typedef struct {
+  ClientData *client_data;
+  gpointer handle;
+  gchar *title;
+  gchar *app_id;
+  gboolean activated;
+}
+ToplevelData;
 
 typedef struct {
   ClientData *client_data;
@@ -86,12 +102,34 @@ static void handle_image_copy_capture_frame_presentation_time (void *data, struc
 static void handle_image_copy_capture_frame_ready (void *data, struct ext_image_copy_capture_frame_v1 *frame);
 static void handle_image_copy_capture_frame_failed (void *data, struct ext_image_copy_capture_frame_v1 *frame, uint32_t reason);
 
+static void handle_toplevel_title (void *data, struct zwlr_foreign_toplevel_handle_v1 *handle, const char *title);
+static void handle_toplevel_app_id (void *data, struct zwlr_foreign_toplevel_handle_v1 *handle, const char *app_id);
+static void handle_toplevel_output_enter (void *data, struct zwlr_foreign_toplevel_handle_v1 *handle, struct wl_output *output);
+static void handle_toplevel_output_leave (void *data, struct zwlr_foreign_toplevel_handle_v1 *handle, struct wl_output *output);
+static void handle_toplevel_state (void *data, struct zwlr_foreign_toplevel_handle_v1 *handle, struct wl_array *state);
+static void handle_toplevel_done (void *data, struct zwlr_foreign_toplevel_handle_v1 *handle);
+static void handle_toplevel_closed (void *data, struct zwlr_foreign_toplevel_handle_v1 *handle);
+static void handle_toplevel_parent (void *data, struct zwlr_foreign_toplevel_handle_v1 *handle, struct zwlr_foreign_toplevel_handle_v1 *parent);
+static void handle_toplevel_manager_toplevel (void *data, struct zwlr_foreign_toplevel_manager_v1 *manager, struct zwlr_foreign_toplevel_handle_v1 *handle);
+static void handle_toplevel_manager_finished (void *data, struct zwlr_foreign_toplevel_manager_v1 *manager);
+
+static void handle_ext_toplevel_closed (void *data, struct ext_foreign_toplevel_handle_v1 *handle);
+static void handle_ext_toplevel_done (void *data, struct ext_foreign_toplevel_handle_v1 *handle);
+static void handle_ext_toplevel_title (void *data, struct ext_foreign_toplevel_handle_v1 *handle, const char *title);
+static void handle_ext_toplevel_app_id (void *data, struct ext_foreign_toplevel_handle_v1 *handle, const char *app_id);
+static void handle_ext_toplevel_identifier (void *data, struct ext_foreign_toplevel_handle_v1 *handle, const char *identifier);
+static void handle_ext_toplevel_list_toplevel (void *data, struct ext_foreign_toplevel_list_v1 *list, struct ext_foreign_toplevel_handle_v1 *handle);
+static void handle_ext_toplevel_list_finished (void *data, struct ext_foreign_toplevel_list_v1 *list);
+
 static void screenshooter_free_client_data (ClientData *client_data);
+static void screenshooter_free_wlr_toplevel (gpointer data);
+static void screenshooter_free_ext_toplevel (gpointer data);
 static void screenshooter_free_output_data (gpointer data);
 static gboolean screenshooter_initialize_client_data (ClientData *client_data);
 static GdkPixbuf *screenshooter_compose_screenshot (GList *outputs, gdouble *out_scale);
 static gboolean screenshooter_is_shm_format_supported (enum wl_shm_format format);
 static gint screenshooter_get_bpp_from_format (enum wl_shm_format format);
+static ToplevelData *screenshooter_find_active_window (ClientData *client_data);
 
 
 
@@ -108,6 +146,22 @@ screenshooter_free_client_data (ClientData *client_data)
     ext_output_image_capture_source_manager_v1_destroy (client_data->output_image_capture_source_manager);
   if (client_data->image_copy_capture_manager != NULL)
     ext_image_copy_capture_manager_v1_destroy(client_data->image_copy_capture_manager);
+  if (client_data->wlr_toplevels != NULL)
+    g_ptr_array_free (client_data->wlr_toplevels, TRUE);
+  if (client_data->ext_toplevels != NULL)
+    g_ptr_array_free (client_data->ext_toplevels, TRUE);
+  if (client_data->toplevel_manager != NULL)
+    {
+      zwlr_foreign_toplevel_manager_v1_stop (client_data->toplevel_manager);
+      zwlr_foreign_toplevel_manager_v1_destroy (client_data->toplevel_manager);
+    }
+  if (client_data->toplevel_list != NULL)
+    {
+      ext_foreign_toplevel_list_v1_stop (client_data->toplevel_list);
+      ext_foreign_toplevel_list_v1_destroy (client_data->toplevel_list);
+    }
+  if (client_data->toplevel_capture_manager != NULL)
+    ext_foreign_toplevel_image_capture_source_manager_v1_destroy (client_data->toplevel_capture_manager);
 
   wl_registry_destroy (client_data->registry);
   /* do not destroy client_data->display because it is owned by gdk */
@@ -136,6 +190,232 @@ screenshooter_free_output_data (gpointer data)
 
 
 
+static void
+screenshooter_free_wlr_toplevel (gpointer data)
+{
+  ToplevelData *toplevel = data;
+
+  zwlr_foreign_toplevel_handle_v1_destroy (toplevel->handle);
+  g_free (toplevel->title);
+  g_free (toplevel->app_id);
+  g_free (toplevel);
+}
+
+
+
+static void
+screenshooter_free_ext_toplevel (gpointer data)
+{
+  ToplevelData *toplevel = data;
+
+  ext_foreign_toplevel_handle_v1_destroy (toplevel->handle);
+  g_free (toplevel->title);
+  g_free (toplevel->app_id);
+  g_free (toplevel);
+}
+
+
+
+static void
+handle_toplevel_title (void *data, struct zwlr_foreign_toplevel_handle_v1 *handle, const char *title)
+{
+  ToplevelData *toplevel = data;
+
+  g_free (toplevel->title);
+  toplevel->title = g_strdup (title);
+}
+
+
+
+static void
+handle_toplevel_app_id (void *data, struct zwlr_foreign_toplevel_handle_v1 *handle, const char *app_id)
+{
+  ToplevelData *toplevel = data;
+
+  g_free (toplevel->app_id);
+  toplevel->app_id = g_strdup (app_id);
+}
+
+
+
+static void
+handle_toplevel_output_enter (void *data, struct zwlr_foreign_toplevel_handle_v1 *handle, struct wl_output *output)
+{
+}
+
+
+
+static void
+handle_toplevel_output_leave (void *data, struct zwlr_foreign_toplevel_handle_v1 *handle, struct wl_output *output)
+{
+}
+
+
+
+static void
+handle_toplevel_state (void *data, struct zwlr_foreign_toplevel_handle_v1 *handle, struct wl_array *state)
+{
+  ToplevelData *toplevel = data;
+  uint32_t *entry;
+
+  toplevel->activated = FALSE;
+  wl_array_for_each (entry, state)
+    {
+      if (*entry == ZWLR_FOREIGN_TOPLEVEL_HANDLE_V1_STATE_ACTIVATED)
+        toplevel->activated = TRUE;
+    }
+}
+
+
+
+static void
+handle_toplevel_done (void *data, struct zwlr_foreign_toplevel_handle_v1 *handle)
+{
+}
+
+
+
+static void
+handle_toplevel_closed (void *data, struct zwlr_foreign_toplevel_handle_v1 *handle)
+{
+  ToplevelData *toplevel = data;
+  g_ptr_array_remove (toplevel->client_data->wlr_toplevels, toplevel);
+}
+
+
+
+static void
+handle_toplevel_parent (void *data, struct zwlr_foreign_toplevel_handle_v1 *handle, struct zwlr_foreign_toplevel_handle_v1 *parent)
+{
+}
+
+
+
+static const struct zwlr_foreign_toplevel_handle_v1_listener toplevel_listener = {
+  .title = handle_toplevel_title,
+  .app_id = handle_toplevel_app_id,
+  .output_enter = handle_toplevel_output_enter,
+  .output_leave = handle_toplevel_output_leave,
+  .state = handle_toplevel_state,
+  .done = handle_toplevel_done,
+  .closed = handle_toplevel_closed,
+  .parent = handle_toplevel_parent
+};
+
+
+
+static void
+handle_toplevel_manager_toplevel (void *data, struct zwlr_foreign_toplevel_manager_v1 *manager, struct zwlr_foreign_toplevel_handle_v1 *handle)
+{
+  ClientData *client_data = data;
+  ToplevelData *toplevel = g_new0 (ToplevelData, 1);
+
+  toplevel->client_data = client_data;
+  toplevel->handle = handle;
+  g_ptr_array_add (client_data->wlr_toplevels, toplevel);
+  zwlr_foreign_toplevel_handle_v1_add_listener (handle, &toplevel_listener, toplevel);
+}
+
+
+
+static void
+handle_toplevel_manager_finished (void *data, struct zwlr_foreign_toplevel_manager_v1 *manager)
+{
+}
+
+
+
+static const struct zwlr_foreign_toplevel_manager_v1_listener toplevel_manager_listener = {
+  .toplevel = handle_toplevel_manager_toplevel,
+  .finished = handle_toplevel_manager_finished
+};
+
+
+
+static void
+handle_ext_toplevel_closed (void *data, struct ext_foreign_toplevel_handle_v1 *handle)
+{
+  ToplevelData *toplevel = data;
+
+  g_ptr_array_remove (toplevel->client_data->ext_toplevels, toplevel);
+}
+
+
+
+static void
+handle_ext_toplevel_done (void *data, struct ext_foreign_toplevel_handle_v1 *handle)
+{
+}
+
+
+
+static void
+handle_ext_toplevel_title (void *data, struct ext_foreign_toplevel_handle_v1 *handle, const char *title)
+{
+  ToplevelData *toplevel = data;
+
+  g_free (toplevel->title);
+  toplevel->title = g_strdup (title);
+}
+
+
+
+static void
+handle_ext_toplevel_app_id (void *data, struct ext_foreign_toplevel_handle_v1 *handle, const char *app_id)
+{
+  ToplevelData *toplevel = data;
+
+  g_free (toplevel->app_id);
+  toplevel->app_id = g_strdup (app_id);
+}
+
+
+
+static void
+handle_ext_toplevel_identifier (void *data, struct ext_foreign_toplevel_handle_v1 *handle, const char *identifier)
+{
+}
+
+
+
+static const struct ext_foreign_toplevel_handle_v1_listener ext_toplevel_listener = {
+  .closed = handle_ext_toplevel_closed,
+  .done = handle_ext_toplevel_done,
+  .title = handle_ext_toplevel_title,
+  .app_id = handle_ext_toplevel_app_id,
+  .identifier = handle_ext_toplevel_identifier
+};
+
+
+
+static void
+handle_ext_toplevel_list_toplevel (void *data, struct ext_foreign_toplevel_list_v1 *list, struct ext_foreign_toplevel_handle_v1 *handle)
+{
+  ClientData *client_data = data;
+  ToplevelData *toplevel = g_new0 (ToplevelData, 1);
+
+  toplevel->client_data = client_data;
+  toplevel->handle = handle;
+  g_ptr_array_add (client_data->ext_toplevels, toplevel);
+  ext_foreign_toplevel_handle_v1_add_listener (handle, &ext_toplevel_listener, toplevel);
+}
+
+
+
+static void
+handle_ext_toplevel_list_finished (void *data, struct ext_foreign_toplevel_list_v1 *list)
+{
+}
+
+
+
+static const struct ext_foreign_toplevel_list_v1_listener ext_toplevel_list_listener = {
+  .toplevel = handle_ext_toplevel_list_toplevel,
+  .finished = handle_ext_toplevel_list_finished
+};
+
+
+
 /* global registry functions */
 
 
@@ -155,7 +435,18 @@ handle_global (void *data, struct wl_registry *wl_registry, uint32_t name, const
     client_data->output_image_capture_source_manager = wl_registry_bind (wl_registry, name, &ext_output_image_capture_source_manager_v1_interface, 1);
   else if (g_strcmp0 (interface, ext_image_copy_capture_manager_v1_interface.name) == 0)
     client_data->image_copy_capture_manager = wl_registry_bind(wl_registry, name, &ext_image_copy_capture_manager_v1_interface, 1);
-
+  else if (client_data->wlr_toplevels != NULL && g_strcmp0 (interface, zwlr_foreign_toplevel_manager_v1_interface.name) == 0)
+    {
+      client_data->toplevel_manager = wl_registry_bind (wl_registry, name, &zwlr_foreign_toplevel_manager_v1_interface, MIN (version, 3));
+      zwlr_foreign_toplevel_manager_v1_add_listener (client_data->toplevel_manager, &toplevel_manager_listener, client_data);
+    }
+  else if (client_data->ext_toplevels != NULL && g_strcmp0 (interface, ext_foreign_toplevel_list_v1_interface.name) == 0)
+    {
+      client_data->toplevel_list = wl_registry_bind (wl_registry, name, &ext_foreign_toplevel_list_v1_interface, 1);
+      ext_foreign_toplevel_list_v1_add_listener (client_data->toplevel_list, &ext_toplevel_list_listener, client_data);
+    }
+  else if (client_data->ext_toplevels != NULL && g_strcmp0 (interface, ext_foreign_toplevel_image_capture_source_manager_v1_interface.name) == 0)
+    client_data->toplevel_capture_manager = wl_registry_bind (wl_registry, name, &ext_foreign_toplevel_image_capture_source_manager_v1_interface, 1);
 }
 
 
@@ -433,7 +724,10 @@ handle_image_copy_capture_session_done (void *data, struct ext_image_copy_captur
 static void
 handle_image_copy_capture_session_stopped (void *data, struct ext_image_copy_capture_session_v1 *session)
 {
-  /* do nothing */
+  OutputData *output = data;
+
+  if (!output->capture_done)
+    output->capture_failed = TRUE;
 }
 
 
@@ -814,7 +1108,157 @@ static GdkPixbuf
 
 
 
+static gboolean
+screenshooter_same_toplevel (ToplevelData *a, ToplevelData *b)
+{
+  return g_strcmp0 (a->title, b->title) == 0 && g_strcmp0 (a->app_id, b->app_id) == 0;
+}
+
+
+
+static ToplevelData
+*screenshooter_find_active_window (ClientData *client_data)
+{
+  ToplevelData *active = NULL;
+  guint twins_before = 0;
+
+  for (guint i = 0; i < client_data->wlr_toplevels->len && active == NULL; i++)
+    {
+      ToplevelData *toplevel = g_ptr_array_index (client_data->wlr_toplevels, i);
+      if (toplevel->activated)
+        active = toplevel;
+    }
+  if (active == NULL)
+    return NULL;
+
+  for (guint i = 0; g_ptr_array_index (client_data->wlr_toplevels, i) != active; i++)
+    {
+      if (screenshooter_same_toplevel (g_ptr_array_index (client_data->wlr_toplevels, i), active))
+        twins_before++;
+    }
+
+  for (guint i = 0; i < client_data->ext_toplevels->len; i++)
+    {
+      ToplevelData *toplevel = g_ptr_array_index (client_data->ext_toplevels, i);
+      if (!screenshooter_same_toplevel (toplevel, active))
+        continue;
+      if (twins_before == 0)
+        return toplevel;
+      twins_before--;
+    }
+
+  return NULL;
+}
+
+
+
+static GdkPixbuf
+*screenshooter_capture_active_window (gboolean show_mouse)
+{
+  ClientData client_data = {};
+  OutputData *output;
+  ToplevelData *window;
+  GdkPixbuf *screenshot = NULL;
+  guint options = show_mouse ? EXT_IMAGE_COPY_CAPTURE_MANAGER_V1_OPTIONS_PAINT_CURSORS : 0;
+  struct ext_image_capture_source_v1 *source;
+
+  client_data.wlr_toplevels = g_ptr_array_new_with_free_func (screenshooter_free_wlr_toplevel);
+  client_data.ext_toplevels = g_ptr_array_new_with_free_func (screenshooter_free_ext_toplevel);
+
+  if (!screenshooter_initialize_client_data (&client_data))
+    {
+      screenshooter_free_client_data (&client_data);
+      return NULL;
+    }
+
+  wl_display_roundtrip (client_data.display);
+  wl_display_roundtrip (client_data.display);
+
+  window = screenshooter_find_active_window (&client_data);
+  if (window == NULL || client_data.toplevel_capture_manager == NULL || client_data.image_copy_capture_manager == NULL)
+    {
+      screenshooter_free_client_data (&client_data);
+      return screenshooter_capture_fullscreen (show_mouse, NULL, NULL);
+    }
+
+  output = g_new0 (OutputData, 1);
+  output->client_data = &client_data;
+
+  source = ext_foreign_toplevel_image_capture_source_manager_v1_create_source (client_data.toplevel_capture_manager, window->handle);
+  output->image_copy_capture_session = ext_image_copy_capture_manager_v1_create_session (client_data.image_copy_capture_manager, source, options);
+  ext_image_copy_capture_session_v1_add_listener (output->image_copy_capture_session, &image_copy_capture_session_listener, output);
+  ext_image_capture_source_v1_destroy (source);
+
+  while (!output->capture_done && !output->capture_failed)
+    {
+      if (wl_display_dispatch (client_data.display) == -1)
+        output->capture_failed = TRUE;
+    }
+
+  if (output->capture_failed)
+    screenshooter_error (_("Failed to capture"));
+  else
+    {
+      GdkPixbuf *pixbuf = screenshooter_convert_buffer_to_pixbuf (output);
+      if (pixbuf != NULL)
+        {
+          screenshot = gdk_pixbuf_copy (pixbuf);
+          g_object_unref (pixbuf);
+        }
+    }
+
+  screenshooter_free_output_data (output);
+  screenshooter_free_client_data (&client_data);
+
+  return screenshot;
+}
+
+
+
+static void
+handle_global_check (void *data, struct wl_registry *registry, uint32_t name, const char *interface, uint32_t version)
+{
+  guint *found = data;
+
+  if (g_strcmp0 (interface, zwlr_foreign_toplevel_manager_v1_interface.name) == 0 ||
+      g_strcmp0 (interface, ext_foreign_toplevel_list_v1_interface.name) == 0 ||
+      g_strcmp0 (interface, ext_foreign_toplevel_image_capture_source_manager_v1_interface.name) == 0 ||
+      g_strcmp0 (interface, ext_image_copy_capture_manager_v1_interface.name) == 0)
+    (*found)++;
+}
+
+
+
+static const struct wl_registry_listener registry_check_listener = {
+  .global = handle_global_check,
+  .global_remove = handle_global_remove
+};
+
+
+
 /* Public */
+
+
+
+gboolean
+screenshooter_wayland_can_capture_window (void)
+{
+  static gint supported = -1;
+
+  if (supported == -1)
+    {
+      guint found = 0;
+      struct wl_display *display = gdk_wayland_display_get_wl_display (gdk_display_get_default ());
+      struct wl_registry *registry = wl_display_get_registry (display);
+
+      wl_registry_add_listener (registry, &registry_check_listener, &found);
+      wl_display_roundtrip (display);
+      wl_registry_destroy (registry);
+      supported = found == 4;
+    }
+
+  return supported;
+}
 
 
 
@@ -834,7 +1278,10 @@ GdkPixbuf
   else if (region == ACTIVE_WINDOW)
     {
       TRACE ("Get the screenshot of the active window");
-      screenshooter_error (_("The selected mode is not supported in Wayland"));
+      if (screenshooter_wayland_can_capture_window ())
+        screenshot = screenshooter_capture_active_window (show_mouse);
+      else
+        screenshooter_error (_("The selected mode is not supported in Wayland"));
     }
   else if (region == SELECT)
     {

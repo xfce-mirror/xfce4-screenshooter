@@ -18,6 +18,7 @@
  */
 
 #include "screenshooter-dialogs.h"
+#include "screenshooter-capture.h"
 #include "screenshooter-actions.h"
 #include "screenshooter-custom-actions.h"
 #include "screenshooter-format.h"
@@ -966,17 +967,13 @@ GtkWidget *screenshooter_region_dialog_new (ScreenshotData *sd, gboolean plugin)
                     G_CALLBACK (cb_active_window_toggled), sd);
   g_signal_connect (G_OBJECT (active_window_button), "activate",
                     G_CALLBACK (cb_radiobutton_activate), dlg);
-#ifdef ENABLE_WAYLAND
-  if (GDK_IS_WAYLAND_DISPLAY (gdk_display_get_default ()))
+  if (!screenshooter_can_capture_active_window ())
     {
       gtk_widget_set_sensitive (active_window_button, FALSE);
       gtk_widget_set_tooltip_text (active_window_button, _("Not supported in Wayland"));
     }
   else
     gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (active_window_button), (sd->region == ACTIVE_WINDOW));
-#else
-  gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (active_window_button), (sd->region == ACTIVE_WINDOW));
-#endif
 
   /* Rectangle */
   rectangle_button =
@@ -1039,17 +1036,20 @@ GtkWidget *screenshooter_region_dialog_new (ScreenshotData *sd, gboolean plugin)
   gtk_box_pack_start (GTK_BOX (box), checkbox, FALSE, FALSE, 0);
   g_signal_connect (G_OBJECT (checkbox), "toggled",
                     G_CALLBACK (cb_show_border_toggled), sd);
-  g_signal_connect (G_OBJECT (fullscreen_button), "toggled",
-                    G_CALLBACK (cb_toggle_set_insensi), checkbox);
-  g_signal_connect (G_OBJECT (rectangle_button), "toggled",
-                    G_CALLBACK (cb_toggle_set_insensi), checkbox);
 #ifdef ENABLE_WAYLAND
   if (GDK_IS_WAYLAND_DISPLAY (gdk_display_get_default ()))
     {
       gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (checkbox), FALSE);
       gtk_widget_set_sensitive (checkbox, FALSE);
     }
+  else
 #endif
+    {
+      g_signal_connect (G_OBJECT (fullscreen_button), "toggled",
+                        G_CALLBACK (cb_toggle_set_insensi), checkbox);
+      g_signal_connect (G_OBJECT (rectangle_button), "toggled",
+                        G_CALLBACK (cb_toggle_set_insensi), checkbox);
+    }
 
   /* Create the main box for the delay stuff */
   main_box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 6);
@@ -1204,7 +1204,7 @@ GtkWidget *screenshooter_actions_dialog_new (ScreenshotData *sd)
   gtk_widget_set_tooltip_text (checkbox, _("Shows the saved file in the folder"));
   gtk_grid_attach (GTK_GRID (actions_grid), checkbox, 0, 1, 1, 1);
 
-  if (gdk_display_supports_clipboard_persistence (gdk_display_get_default ()))
+  if (screenshooter_can_copy_to_clipboard ())
     {
       /* Copy to clipboard radio button */
       radio =
