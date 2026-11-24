@@ -331,6 +331,8 @@ int main (int argc, char **argv)
   screenshooter_write_rc_file (rc_file, sd);
   g_free (rc_file);
 
+  screenshooter_wait_for_clipboard ();
+
   g_free (sd->screenshot_dir);
   g_free (sd->title);
   g_free (sd->app);

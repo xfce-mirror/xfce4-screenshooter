@@ -178,10 +178,8 @@ static gboolean cb_button_scrolled (GtkWidget *widget,
         pd->sd->region += 1;
         if (pd->sd->region > SELECT)
           pd->sd->region = FULLSCREEN;
-#ifdef ENABLE_WAYLAND
-        if (pd->sd->region == ACTIVE_WINDOW && GDK_IS_WAYLAND_DISPLAY (gdk_display_get_default ()))
+        if (pd->sd->region == ACTIVE_WINDOW && !screenshooter_can_capture_active_window ())
           pd->sd->region = SELECT;
-#endif
 
         set_panel_button_tooltip (pd);
         gtk_widget_trigger_tooltip_query (pd->button);
@@ -192,10 +190,8 @@ static gboolean cb_button_scrolled (GtkWidget *widget,
         pd->sd->region -= 1;
         if (pd->sd->region == REGION_0)
           pd->sd->region = SELECT;
-#ifdef ENABLE_WAYLAND
-        if (pd->sd->region == ACTIVE_WINDOW && GDK_IS_WAYLAND_DISPLAY (gdk_display_get_default ()))
+        if (pd->sd->region == ACTIVE_WINDOW && !screenshooter_can_capture_active_window ())
           pd->sd->region = FULLSCREEN;
-#endif
 
         set_panel_button_tooltip (pd);
         gtk_widget_trigger_tooltip_query (pd->button);

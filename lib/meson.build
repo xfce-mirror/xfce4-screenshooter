@@ -41,6 +41,8 @@ if enable_wayland
   libscreenshooter_sources += [
     'screenshooter-capture-wayland.c',
     'screenshooter-capture-wayland.h',
+    'screenshooter-clipboard-wayland.c',
+    'screenshooter-clipboard-wayland.h',
     'screenshooter-select-wayland.c',
     'screenshooter-select-wayland.h',
   ]

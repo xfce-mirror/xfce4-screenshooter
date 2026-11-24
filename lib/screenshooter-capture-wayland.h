@@ -30,4 +30,7 @@ GdkPixbuf
                                            gboolean show_mouse,
                                            gboolean show_border);
 
+gboolean
+screenshooter_wayland_can_capture_window (void);
+
 #endif

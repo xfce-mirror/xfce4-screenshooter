@@ -49,3 +49,15 @@ GdkPixbuf
 
   return screenshot;
 }
+
+
+
+gboolean
+screenshooter_can_capture_active_window (void)
+{
+#ifdef ENABLE_WAYLAND
+  if (GDK_IS_WAYLAND_DISPLAY (gdk_display_get_default ()))
+    return screenshooter_wayland_can_capture_window ();
+#endif
+  return TRUE;
+}
