@@ -111,9 +111,43 @@ screenshooter_copy_to_clipboard (GdkPixbuf *screenshot)
   clipboard =
     gtk_clipboard_get_for_display (gdk_display_get_default(), GDK_SELECTION_CLIPBOARD);
 
-  gtk_clipboard_set_image (clipboard, screenshot);
+#if LIBXFCE4UI_CHECK_VERSION(4, 21, 10)
+  {
+    GtkWidget *window = NULL;
 
+#ifdef ENABLE_WAYLAND
+    /* The compositor only accepts a selection from a focused surface */
+    if (GDK_IS_WAYLAND_DISPLAY (gdk_display_get_default ()))
+      {
+        gint64 deadline;
+
+        window = gtk_window_new (GTK_WINDOW_TOPLEVEL);
+        gtk_window_set_title (GTK_WINDOW (window), _("Screenshooter"));
+        gtk_window_set_decorated (GTK_WINDOW (window), FALSE);
+        gtk_window_set_deletable (GTK_WINDOW (window), FALSE);
+        gtk_window_set_resizable (GTK_WINDOW (window), FALSE);
+        gtk_window_set_position (GTK_WINDOW (window), GTK_WIN_POS_CENTER);
+        gtk_container_set_border_width (GTK_CONTAINER (window), 12);
+        gtk_container_add (GTK_CONTAINER (window), gtk_label_new (_("Copying to clipboard...")));
+        gtk_widget_show_all (window);
+
+        /* Try to grab focus in up to 1 second */
+        deadline = g_get_monotonic_time () + G_USEC_PER_SEC;
+        while (!gtk_window_has_toplevel_focus (GTK_WINDOW (window)) && g_get_monotonic_time () < deadline)
+          g_main_context_iteration (NULL, FALSE);
+      }
+#endif
+
+    gtk_clipboard_set_image (clipboard, screenshot);
+    xfce_clipboard_manager_store ();
+
+    if (window != NULL)
+      gtk_widget_destroy (window);
+  }
+#else
+  gtk_clipboard_set_image (clipboard, screenshot);
   gtk_clipboard_store (clipboard);
+#endif
 }
 
 
