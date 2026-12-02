@@ -1204,7 +1204,11 @@ GtkWidget *screenshooter_actions_dialog_new (ScreenshotData *sd)
   gtk_widget_set_tooltip_text (checkbox, _("Shows the saved file in the folder"));
   gtk_grid_attach (GTK_GRID (actions_grid), checkbox, 0, 1, 1, 1);
 
+#if LIBXFCE4UI_CHECK_VERSION(4, 21, 10)
+  if (xfce_clipboard_manager_supports_persistence ())
+#else
   if (gdk_display_supports_clipboard_persistence (gdk_display_get_default ()))
+#endif
     {
       /* Copy to clipboard radio button */
       radio =
