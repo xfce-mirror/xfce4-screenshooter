@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xfce Apps\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-06-15 12:56+0200\n"
+"POT-Creation-Date: 2026-12-03 00:57+0100\n"
 "PO-Revision-Date: 2013-07-03 18:40+0000\n"
 "Last-Translator: 黃柏諺 <s8321414@gmail.com>, 2019-2026\n"
 "Language-Team: Chinese (Taiwan) (http://app.transifex.com/xfce/xfce-apps/language/zh_TW/)\n"
@@ -38,8 +38,8 @@ msgid ""
 msgstr "<span weight=\"bold\" stretch=\"semiexpanded\">螢幕快照將被傳輸至：</span>"
 
 #: lib/screenshooter-dialogs.c:878 lib/screenshooter-dialogs.c:887
-#: lib/screenshooter-dialogs.c:1129 lib/screenshooter-utils.c:140
-#: lib/screenshooter-utils.c:182 src/xfce4-screenshooter.desktop.in:4
+#: lib/screenshooter-dialogs.c:1129 lib/screenshooter-utils.c:174
+#: lib/screenshooter-utils.c:216 src/xfce4-screenshooter.desktop.in:4
 #: panel-plugin/screenshooter.desktop.in:4
 msgid "Screenshot"
 msgstr "螢幕快照"
@@ -53,7 +53,7 @@ msgstr "偏好設定(_P)"
 msgid "_Help"
 msgstr "求助(_H)"
 
-#: lib/screenshooter-dialogs.c:882 lib/screenshooter-dialogs.c:1482
+#: lib/screenshooter-dialogs.c:882 lib/screenshooter-dialogs.c:1486
 msgid "_Close"
 msgstr "關閉(_C)"
 
@@ -162,55 +162,55 @@ msgstr "在資料夾中顯示"
 msgid "Shows the saved file in the folder"
 msgstr "顯示資料夾中已儲存的檔案"
 
-#: lib/screenshooter-dialogs.c:1212
+#: lib/screenshooter-dialogs.c:1216
 msgid "Copy to the clipboard"
 msgstr "複製至剪貼簿"
 
-#: lib/screenshooter-dialogs.c:1214
+#: lib/screenshooter-dialogs.c:1218
 msgid "Copy the screenshot to the clipboard so that it can be pasted later"
 msgstr "複製螢幕快照至剪貼簿，這樣之後就能貼上"
 
-#: lib/screenshooter-dialogs.c:1228
+#: lib/screenshooter-dialogs.c:1232
 msgid "Open with:"
 msgstr "以此開啟："
 
-#: lib/screenshooter-dialogs.c:1236
+#: lib/screenshooter-dialogs.c:1240
 msgid "Open the screenshot with the chosen application"
 msgstr "以選定的應用程式開啟螢幕快照"
 
-#: lib/screenshooter-dialogs.c:1255 src/main.c:72
+#: lib/screenshooter-dialogs.c:1259 src/main.c:72
 msgid "Application to open the screenshot"
 msgstr "用來開啟螢幕快照的應用程式"
 
-#: lib/screenshooter-dialogs.c:1269
+#: lib/screenshooter-dialogs.c:1273
 msgid "Custom Action:"
 msgstr "自訂動作："
 
-#: lib/screenshooter-dialogs.c:1277
+#: lib/screenshooter-dialogs.c:1281
 msgid "Execute the selected custom action"
 msgstr "執行選定的自訂動作"
 
-#: lib/screenshooter-dialogs.c:1289
+#: lib/screenshooter-dialogs.c:1293
 msgid "Custom action to execute"
 msgstr "要執行的自訂動作"
 
-#: lib/screenshooter-dialogs.c:1312
+#: lib/screenshooter-dialogs.c:1316
 msgid "<span weight=\"bold\" stretch=\"semiexpanded\">Preview</span>"
 msgstr "<span weight=\"bold\" stretch=\"semiexpanded\">預覽</span>"
 
-#: lib/screenshooter-dialogs.c:1387
+#: lib/screenshooter-dialogs.c:1391
 msgid "Save screenshot as..."
 msgstr "儲存螢幕快照為 ..."
 
-#: lib/screenshooter-dialogs.c:1480
+#: lib/screenshooter-dialogs.c:1484
 msgid "Preferences"
 msgstr "偏好設定"
 
-#: lib/screenshooter-dialogs.c:1505
+#: lib/screenshooter-dialogs.c:1509
 msgid "<span weight=\"bold\" stretch=\"semiexpanded\">Custom Actions</span>"
 msgstr "<span weight=\"bold\" stretch=\"semiexpanded\">自訂動作</span>"
 
-#: lib/screenshooter-dialogs.c:1525
+#: lib/screenshooter-dialogs.c:1529
 msgid ""
 "You can configure custom actions that will be available to handle "
 "screenshots after they are captured. You can find more examples in the <a "
@@ -218,37 +218,37 @@ msgid ""
 "actions#examples\">documentation</a>."
 msgstr "您可以設定自訂操作，用來在拍攝螢幕截圖後處理它們。您可以在<a href=\"https://docs.xfce.org/apps/xfce4-screenshooter/custom-actions#examples\">文件</a>中找到更多範例。"
 
-#: lib/screenshooter-dialogs.c:1555
+#: lib/screenshooter-dialogs.c:1559
 msgid "Custom Action"
 msgstr "自訂動作"
 
-#: lib/screenshooter-dialogs.c:1568
+#: lib/screenshooter-dialogs.c:1572
 msgid "Add custom action"
 msgstr "新增自訂動作"
 
-#: lib/screenshooter-dialogs.c:1575
+#: lib/screenshooter-dialogs.c:1579
 msgid "Remove selected custom action"
 msgstr "移除選定的自訂動作"
 
 #. Add custom action name
-#: lib/screenshooter-dialogs.c:1597
+#: lib/screenshooter-dialogs.c:1601
 msgid "Name"
 msgstr "名稱"
 
-#: lib/screenshooter-dialogs.c:1598
+#: lib/screenshooter-dialogs.c:1602
 msgid "Name of the action that will be displayed in Actions dialog"
 msgstr "將在「動作」對話方塊中顯示的動作名稱"
 
 #. Add custom action command
-#: lib/screenshooter-dialogs.c:1607
+#: lib/screenshooter-dialogs.c:1611
 msgid "Command"
 msgstr "指令"
 
-#: lib/screenshooter-dialogs.c:1608
+#: lib/screenshooter-dialogs.c:1612
 msgid "Command that will be executed for this custom action"
 msgstr "此自訂動作要執行的指令"
 
-#: lib/screenshooter-dialogs.c:1615
+#: lib/screenshooter-dialogs.c:1619
 #, c-format
 msgid "Use %f as a placeholder for location of the screenshot captured"
 msgstr "使用 %f 作為擷取到的螢幕截圖位置的佔位字串"
@@ -290,14 +290,22 @@ msgstr "JPEG XL 檔案"
 msgid "AVIF File"
 msgstr "AVIF 檔案"
 
-#: lib/screenshooter-utils.c:326
+#: lib/screenshooter-utils.c:125
+msgid "Screenshooter"
+msgstr "螢幕截圖程式"
+
+#: lib/screenshooter-utils.c:131
+msgid "Copying to clipboard..."
+msgstr "複製到剪貼簿⋯⋯"
+
+#: lib/screenshooter-utils.c:360
 #, c-format
 msgid ""
 "<b>The application could not be launched.</b>\n"
 "%s"
 msgstr "<b>應用程式無法開啟。</b>\n%s"
 
-#: lib/screenshooter-utils.c:406
+#: lib/screenshooter-utils.c:440
 msgid "Error"
 msgstr "出錯"
 
