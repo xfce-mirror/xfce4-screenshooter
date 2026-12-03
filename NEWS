@@ -1,3 +1,26 @@
+1.11.4 (2026-12-03)
+======
+- wayland: Enable copy to clipboard using libxfce4ui store method
+- Fix active window screenshot when scale > 1x
+- Return non-zero in case of errors
+- Capture contents of SSD windows even if covered or out of screen (#99)
+- Add guard to avoid calling nmap with 2nd argument as 0
+- I18n: Update po/LINGUAS list
+- wayland: Take scale into consideration
+- Use g_object_unref instead of g_free
+- Comply with wlr-screencopy's y_invert flag
+- build: Fix typo in optimization level
+- Validate loaded action (#139)
+- Translation Updates:
+  Albanian, Basque, Bulgarian, Catalan, Chinese (China), Chinese
+  (Taiwan), Czech, Danish, Dutch, English (United Kingdom), Estonian,
+  Finnish, French, Galician, Georgian, German, Greek, Hebrew,
+  Hungarian, Indonesian, Italian, Japanese, Kazakh, Korean, Lao,
+  Latvian, Lithuanian, Norwegian Bokmål, Occitan (post 1500), Polish,
+  Portuguese, Portuguese (Brazil), Romanian, Russian, Serbian, Slovak,
+  Slovenian, Spanish, Swedish, Thai, Turkish, Ukrainian, Uyghur,
+  Vietnamese
+
 1.11.3 (2025-11-05)
 ======
 - Wayland region selection
