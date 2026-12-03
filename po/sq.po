@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xfce Apps\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-06-15 12:56+0200\n"
+"POT-Creation-Date: 2026-12-03 00:57+0100\n"
 "PO-Revision-Date: 2013-07-03 18:40+0000\n"
 "Last-Translator: Besnik Bleta <besnik@programeshqip.org>, 2007,2020-2026\n"
 "Language-Team: Albanian (http://app.transifex.com/xfce/xfce-apps/language/sq/)\n"
@@ -36,8 +36,8 @@ msgid ""
 msgstr "<span weight=\"bold\" stretch=\"semiexpanded\">Fotoja e ekranit po shpërngulet te:</span>"
 
 #: lib/screenshooter-dialogs.c:878 lib/screenshooter-dialogs.c:887
-#: lib/screenshooter-dialogs.c:1129 lib/screenshooter-utils.c:140
-#: lib/screenshooter-utils.c:182 src/xfce4-screenshooter.desktop.in:4
+#: lib/screenshooter-dialogs.c:1129 lib/screenshooter-utils.c:174
+#: lib/screenshooter-utils.c:216 src/xfce4-screenshooter.desktop.in:4
 #: panel-plugin/screenshooter.desktop.in:4
 msgid "Screenshot"
 msgstr "Foto ekrani"
@@ -51,7 +51,7 @@ msgstr "_Parapëlqime"
 msgid "_Help"
 msgstr "_Ndihmë"
 
-#: lib/screenshooter-dialogs.c:882 lib/screenshooter-dialogs.c:1482
+#: lib/screenshooter-dialogs.c:882 lib/screenshooter-dialogs.c:1486
 msgid "_Close"
 msgstr "_Mbylle"
 
@@ -160,55 +160,55 @@ msgstr "Shfaqe në Dosje"
 msgid "Shows the saved file in the folder"
 msgstr "Shfaq kartelën e ruajtur te dosja"
 
-#: lib/screenshooter-dialogs.c:1212
+#: lib/screenshooter-dialogs.c:1216
 msgid "Copy to the clipboard"
 msgstr "Kopjoje në të papastër"
 
-#: lib/screenshooter-dialogs.c:1214
+#: lib/screenshooter-dialogs.c:1218
 msgid "Copy the screenshot to the clipboard so that it can be pasted later"
 msgstr "Kopjoje foton e ekranit në të papastër, që të mund të hidhet diku më vonë"
 
-#: lib/screenshooter-dialogs.c:1228
+#: lib/screenshooter-dialogs.c:1232
 msgid "Open with:"
 msgstr "Hape me:"
 
-#: lib/screenshooter-dialogs.c:1236
+#: lib/screenshooter-dialogs.c:1240
 msgid "Open the screenshot with the chosen application"
 msgstr "Hapeni foton e ekranit me aplikacionin e zgjedhur"
 
-#: lib/screenshooter-dialogs.c:1255 src/main.c:72
+#: lib/screenshooter-dialogs.c:1259 src/main.c:72
 msgid "Application to open the screenshot"
 msgstr "Aplikacion për të hapur foton e ekranit"
 
-#: lib/screenshooter-dialogs.c:1269
+#: lib/screenshooter-dialogs.c:1273
 msgid "Custom Action:"
 msgstr "Veprim Vetjak:"
 
-#: lib/screenshooter-dialogs.c:1277
+#: lib/screenshooter-dialogs.c:1281
 msgid "Execute the selected custom action"
 msgstr "Kryej veprimin vetjak të përzgjedhur"
 
-#: lib/screenshooter-dialogs.c:1289
+#: lib/screenshooter-dialogs.c:1293
 msgid "Custom action to execute"
 msgstr "Veprim vetjak për t’u kryer "
 
-#: lib/screenshooter-dialogs.c:1312
+#: lib/screenshooter-dialogs.c:1316
 msgid "<span weight=\"bold\" stretch=\"semiexpanded\">Preview</span>"
 msgstr "<span weight=\"bold\" stretch=\"semiexpanded\">Paraparje</span>"
 
-#: lib/screenshooter-dialogs.c:1387
+#: lib/screenshooter-dialogs.c:1391
 msgid "Save screenshot as..."
 msgstr "Ruajeni foton e ekranit si…"
 
-#: lib/screenshooter-dialogs.c:1480
+#: lib/screenshooter-dialogs.c:1484
 msgid "Preferences"
 msgstr "Parapëlqime"
 
-#: lib/screenshooter-dialogs.c:1505
+#: lib/screenshooter-dialogs.c:1509
 msgid "<span weight=\"bold\" stretch=\"semiexpanded\">Custom Actions</span>"
 msgstr "<span weight=\"bold\" stretch=\"semiexpanded\">Veprime Vetjake</span>"
 
-#: lib/screenshooter-dialogs.c:1525
+#: lib/screenshooter-dialogs.c:1529
 msgid ""
 "You can configure custom actions that will be available to handle "
 "screenshots after they are captured. You can find more examples in the <a "
@@ -216,37 +216,37 @@ msgid ""
 "actions#examples\">documentation</a>."
 msgstr "Mund të formësoni veprime vetjake që do të jenë të përdorshme për të trajtuar foto ekrani, pasi të jenë bërë të tilla. Te <a href=\"https://docs.xfce.org/apps/xfce4-screenshooter/custom-actions#examples\">dokumentimi</a> mund të shihni më tepër shembuj."
 
-#: lib/screenshooter-dialogs.c:1555
+#: lib/screenshooter-dialogs.c:1559
 msgid "Custom Action"
 msgstr "Veprim Vetjak"
 
-#: lib/screenshooter-dialogs.c:1568
+#: lib/screenshooter-dialogs.c:1572
 msgid "Add custom action"
 msgstr "Shtoni veprim vetjak"
 
-#: lib/screenshooter-dialogs.c:1575
+#: lib/screenshooter-dialogs.c:1579
 msgid "Remove selected custom action"
 msgstr "Hiqe veprimin vetjak e përzgjedhur"
 
 #. Add custom action name
-#: lib/screenshooter-dialogs.c:1597
+#: lib/screenshooter-dialogs.c:1601
 msgid "Name"
 msgstr "Emër"
 
-#: lib/screenshooter-dialogs.c:1598
+#: lib/screenshooter-dialogs.c:1602
 msgid "Name of the action that will be displayed in Actions dialog"
 msgstr "Emër i veprimit, që do të shfaqet te dialogu Veprime"
 
 #. Add custom action command
-#: lib/screenshooter-dialogs.c:1607
+#: lib/screenshooter-dialogs.c:1611
 msgid "Command"
 msgstr "Urdhër"
 
-#: lib/screenshooter-dialogs.c:1608
+#: lib/screenshooter-dialogs.c:1612
 msgid "Command that will be executed for this custom action"
 msgstr "Urdhër që do të kryhet për këtë veprim vetjak"
 
-#: lib/screenshooter-dialogs.c:1615
+#: lib/screenshooter-dialogs.c:1619
 #, c-format
 msgid "Use %f as a placeholder for location of the screenshot captured"
 msgstr "Përdor %f si një vendmbajtëse për vendndodhjen e fotos së bërë të ekranit"
@@ -288,14 +288,22 @@ msgstr "Kartelë JPEG XL"
 msgid "AVIF File"
 msgstr "Kartelë AVIF"
 
-#: lib/screenshooter-utils.c:326
+#: lib/screenshooter-utils.c:125
+msgid "Screenshooter"
+msgstr "Fotografues ekrani"
+
+#: lib/screenshooter-utils.c:131
+msgid "Copying to clipboard..."
+msgstr "Po kopjohet në të papastër…"
+
+#: lib/screenshooter-utils.c:360
 #, c-format
 msgid ""
 "<b>The application could not be launched.</b>\n"
 "%s"
 msgstr "<b>Aplikacioni s’u nis dot.</b>\n%s"
 
-#: lib/screenshooter-utils.c:406
+#: lib/screenshooter-utils.c:440
 msgid "Error"
 msgstr "Gabim"
 
