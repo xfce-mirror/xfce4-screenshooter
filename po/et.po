@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xfce Apps\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-06-15 12:56+0200\n"
+"POT-Creation-Date: 2026-12-03 00:57+0100\n"
 "PO-Revision-Date: 2013-07-03 18:40+0000\n"
 "Last-Translator: Priit Jõerüüt <transifex@joeruut.com>, 2020-2026\n"
 "Language-Team: Estonian (http://app.transifex.com/xfce/xfce-apps/language/et/)\n"
@@ -34,8 +34,8 @@ msgid ""
 msgstr "<span weight=\"bold\" stretch=\"semiexpanded\">Kuvatõmmis on edastamisel:</span>"
 
 #: lib/screenshooter-dialogs.c:878 lib/screenshooter-dialogs.c:887
-#: lib/screenshooter-dialogs.c:1129 lib/screenshooter-utils.c:140
-#: lib/screenshooter-utils.c:182 src/xfce4-screenshooter.desktop.in:4
+#: lib/screenshooter-dialogs.c:1129 lib/screenshooter-utils.c:174
+#: lib/screenshooter-utils.c:216 src/xfce4-screenshooter.desktop.in:4
 #: panel-plugin/screenshooter.desktop.in:4
 msgid "Screenshot"
 msgstr "Kuvatõmmis"
@@ -49,7 +49,7 @@ msgstr "_Eelistused"
 msgid "_Help"
 msgstr "_Abi"
 
-#: lib/screenshooter-dialogs.c:882 lib/screenshooter-dialogs.c:1482
+#: lib/screenshooter-dialogs.c:882 lib/screenshooter-dialogs.c:1486
 msgid "_Close"
 msgstr "_Sulge"
 
@@ -158,55 +158,55 @@ msgstr "Näita kaustas"
 msgid "Shows the saved file in the folder"
 msgstr "Näita salvestatud failide kausta failihalduriga"
 
-#: lib/screenshooter-dialogs.c:1212
+#: lib/screenshooter-dialogs.c:1216
 msgid "Copy to the clipboard"
 msgstr "Kopeeri lõikepuhvrisse"
 
-#: lib/screenshooter-dialogs.c:1214
+#: lib/screenshooter-dialogs.c:1218
 msgid "Copy the screenshot to the clipboard so that it can be pasted later"
 msgstr "Kopeeri kuvatõmmis lõikepuhvrisse, et seda hiljem mujale asetada"
 
-#: lib/screenshooter-dialogs.c:1228
+#: lib/screenshooter-dialogs.c:1232
 msgid "Open with:"
 msgstr "Ava kasutades:"
 
-#: lib/screenshooter-dialogs.c:1236
+#: lib/screenshooter-dialogs.c:1240
 msgid "Open the screenshot with the chosen application"
 msgstr "Ava kuvatõmmis valitud rakendusega"
 
-#: lib/screenshooter-dialogs.c:1255 src/main.c:72
+#: lib/screenshooter-dialogs.c:1259 src/main.c:72
 msgid "Application to open the screenshot"
 msgstr "Rakendus kuvatõmmise avamiseks"
 
-#: lib/screenshooter-dialogs.c:1269
+#: lib/screenshooter-dialogs.c:1273
 msgid "Custom Action:"
 msgstr "Kohandatud tegevus:"
 
-#: lib/screenshooter-dialogs.c:1277
+#: lib/screenshooter-dialogs.c:1281
 msgid "Execute the selected custom action"
 msgstr "Käivita valitud kohandatud tegevus"
 
-#: lib/screenshooter-dialogs.c:1289
+#: lib/screenshooter-dialogs.c:1293
 msgid "Custom action to execute"
 msgstr "Käivitatav kohandatud tegevus"
 
-#: lib/screenshooter-dialogs.c:1312
+#: lib/screenshooter-dialogs.c:1316
 msgid "<span weight=\"bold\" stretch=\"semiexpanded\">Preview</span>"
 msgstr "<span weight=\"bold\" stretch=\"semiexpanded\">Eelvaade</span>"
 
-#: lib/screenshooter-dialogs.c:1387
+#: lib/screenshooter-dialogs.c:1391
 msgid "Save screenshot as..."
 msgstr "Salvesta kuvatõmmis kui..."
 
-#: lib/screenshooter-dialogs.c:1480
+#: lib/screenshooter-dialogs.c:1484
 msgid "Preferences"
 msgstr "Eelistused"
 
-#: lib/screenshooter-dialogs.c:1505
+#: lib/screenshooter-dialogs.c:1509
 msgid "<span weight=\"bold\" stretch=\"semiexpanded\">Custom Actions</span>"
 msgstr "<span weight=\"bold\" stretch=\"semiexpanded\">Kohandatud tegevused</span>"
 
-#: lib/screenshooter-dialogs.c:1525
+#: lib/screenshooter-dialogs.c:1529
 msgid ""
 "You can configure custom actions that will be available to handle "
 "screenshots after they are captured. You can find more examples in the <a "
@@ -214,37 +214,37 @@ msgid ""
 "actions#examples\">documentation</a>."
 msgstr "Sa võid seadistada oma eelistustele vastavaid toiminguid, mida tehakse peale ekraanitõmmise tegemist. Lisateavet leiad <a href=\"https://docs.xfce.org/apps/xfce4-screenshooter/custom-actions#examples\">dokumentatsioonist."
 
-#: lib/screenshooter-dialogs.c:1555
+#: lib/screenshooter-dialogs.c:1559
 msgid "Custom Action"
 msgstr "Kohandatud tegevus"
 
-#: lib/screenshooter-dialogs.c:1568
+#: lib/screenshooter-dialogs.c:1572
 msgid "Add custom action"
 msgstr "Lisa kohandatud tegevus"
 
-#: lib/screenshooter-dialogs.c:1575
+#: lib/screenshooter-dialogs.c:1579
 msgid "Remove selected custom action"
 msgstr "Eemalda valitud kohandatud tegevus"
 
 #. Add custom action name
-#: lib/screenshooter-dialogs.c:1597
+#: lib/screenshooter-dialogs.c:1601
 msgid "Name"
 msgstr "Nimi"
 
-#: lib/screenshooter-dialogs.c:1598
+#: lib/screenshooter-dialogs.c:1602
 msgid "Name of the action that will be displayed in Actions dialog"
 msgstr "Tegevuse nimi, mida kuvatakse vastavas valikuvaates"
 
 #. Add custom action command
-#: lib/screenshooter-dialogs.c:1607
+#: lib/screenshooter-dialogs.c:1611
 msgid "Command"
 msgstr "Käsud"
 
-#: lib/screenshooter-dialogs.c:1608
+#: lib/screenshooter-dialogs.c:1612
 msgid "Command that will be executed for this custom action"
 msgstr "Käsk, mida käivitatakse antud kohandatud tegevuse puhul"
 
-#: lib/screenshooter-dialogs.c:1615
+#: lib/screenshooter-dialogs.c:1619
 #, c-format
 msgid "Use %f as a placeholder for location of the screenshot captured"
 msgstr "%f abil märgista tehtud kuvatõmmise asukohta"
@@ -286,14 +286,22 @@ msgstr "JPEG XL fail"
 msgid "AVIF File"
 msgstr "AVIF fail"
 
-#: lib/screenshooter-utils.c:326
+#: lib/screenshooter-utils.c:125
+msgid "Screenshooter"
+msgstr "Ekraanitõmmiste tegija"
+
+#: lib/screenshooter-utils.c:131
+msgid "Copying to clipboard..."
+msgstr "Kopeerin lõikelauale..."
+
+#: lib/screenshooter-utils.c:360
 #, c-format
 msgid ""
 "<b>The application could not be launched.</b>\n"
 "%s"
 msgstr "<b>Rakenduse käivitamine ei õnnestunud.</b>\n%s"
 
-#: lib/screenshooter-utils.c:406
+#: lib/screenshooter-utils.c:440
 msgid "Error"
 msgstr "Viga"
 
