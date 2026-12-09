@@ -32,6 +32,7 @@ If a man page is desired, `help2man` should be installed to generate it during b
 
 From source code repository:
 
+    % git clone --recurse-submodules https://gitlab.xfce.org/xfce/xfce4-screenshooter.git
     % cd xfce4-screenshooter
     % meson setup build
     % meson compile -C build
