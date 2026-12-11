@@ -33,6 +33,7 @@ If a man page is desired, `help2man` should be installed to generate it during b
 From source code repository:
 
     % cd xfce4-screenshooter
+    % git submodule update --init --recursive # if wlr-protocols is not installed
     % meson setup build
     % meson compile -C build
     % meson install -C build
