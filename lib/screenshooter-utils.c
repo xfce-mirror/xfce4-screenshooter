@@ -561,7 +561,7 @@ screenshooter_get_filename_for_uri (const gchar *uri,
 
 void screenshooter_open_help (GtkWindow *parent)
 {
-  xfce_dialog_show_help (parent, "screenshooter", "start", "");
+  xfce_dialog_show_help (parent, "xfce4-screenshooter", "start", NULL);
 }
 
 
