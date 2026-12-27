@@ -292,11 +292,11 @@ msgstr "AVIF datoteka"
 
 #: lib/screenshooter-utils.c:125
 msgid "Screenshooter"
-msgstr ""
+msgstr "Program za zajemanje zaslona"
 
 #: lib/screenshooter-utils.c:131
 msgid "Copying to clipboard..."
-msgstr ""
+msgstr "Kopiranje na odložišče ..."
 
 #: lib/screenshooter-utils.c:360
 #, c-format
@@ -325,19 +325,19 @@ msgstr "Pomnilnika ni bilo mogoče mapirati"
 
 #: lib/screenshooter-capture-wayland.c:308
 msgid "Failed to capture frame"
-msgstr ""
+msgstr "Zaslona ni bilo mogoče zajeti"
 
 #: lib/screenshooter-capture-wayland.c:386
 msgid "Invalid buffer size"
-msgstr ""
+msgstr "Neveljavna velikost medpomnilnika"
 
 #: lib/screenshooter-capture-wayland.c:392
 msgid "Supported format not found"
-msgstr ""
+msgstr "Podprtega formata ni bilo mogoče najti"
 
 #: lib/screenshooter-capture-wayland.c:420
 msgid "Failed to create buffer"
-msgstr ""
+msgstr "Ustvarjanje medpomnilnika ni uspelo"
 
 #: lib/screenshooter-capture-wayland.c:467
 msgid "Required Wayland interfaces are missing"
