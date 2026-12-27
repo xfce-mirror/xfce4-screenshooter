@@ -1,0 +1,450 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR Xfce
+# This file is distributed under the same license as the xfce-apps.xfce4-screenshooter package.
+# 
+# Translators:
+# Robin van der Vliet <info@robinvandervliet.com>, 2016
+# Robin van der Vliet <info@robinvandervliet.com>, 2016
+msgid ""
+msgstr ""
+"Project-Id-Version: Xfce Apps\n"
+"Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
+"POT-Creation-Date: 2026-12-03 00:57+0100\n"
+"PO-Revision-Date: 2013-07-03 18:40+0000\n"
+"Last-Translator: Robin van der Vliet <info@robinvandervliet.com>, 2016\n"
+"Language-Team: Esperanto (http://app.transifex.com/xfce/xfce-apps/language/eo/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: eo\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: lib/screenshooter-dialogs.c:514
+#, c-format
+msgid "%.2fKb of %.2fKb"
+msgstr "%.2fKb el %.2fKb"
+
+#: lib/screenshooter-dialogs.c:617
+msgid "Transfer"
+msgstr "Transigo"
+
+#: lib/screenshooter-dialogs.c:638
+msgid ""
+"<span weight=\"bold\" stretch=\"semiexpanded\">The screenshot is being "
+"transferred to:</span>"
+msgstr "<span weight=\"bold\" stretch=\"semiexpanded\">La ekrankopio estas transigata al:</span>"
+
+#: lib/screenshooter-dialogs.c:878 lib/screenshooter-dialogs.c:887
+#: lib/screenshooter-dialogs.c:1129 lib/screenshooter-utils.c:174
+#: lib/screenshooter-utils.c:216 src/xfce4-screenshooter.desktop.in:4
+#: panel-plugin/screenshooter.desktop.in:4
+msgid "Screenshot"
+msgstr "Ekrankopiilo"
+
+#: lib/screenshooter-dialogs.c:880 lib/screenshooter-dialogs.c:890
+msgid "_Preferences"
+msgstr "_Agordoj"
+
+#: lib/screenshooter-dialogs.c:881 lib/screenshooter-dialogs.c:889
+#: lib/screenshooter-dialogs.c:1131
+msgid "_Help"
+msgstr "_Helpo"
+
+#: lib/screenshooter-dialogs.c:882 lib/screenshooter-dialogs.c:1486
+msgid "_Close"
+msgstr "_Fermi"
+
+#: lib/screenshooter-dialogs.c:891 lib/screenshooter-dialogs.c:1133
+msgid "_Cancel"
+msgstr "_Nuligi"
+
+#: lib/screenshooter-dialogs.c:892 lib/screenshooter-dialogs.c:1134
+msgid "_OK"
+msgstr "_Bone"
+
+#: lib/screenshooter-dialogs.c:925
+msgid "<span weight=\"bold\" stretch=\"semiexpanded\">Region to capture</span>"
+msgstr "<span weight=\"bold\" stretch=\"semiexpanded\">Kopiota regiono</span>"
+
+#: lib/screenshooter-dialogs.c:947
+msgid "Entire screen"
+msgstr "Tuta ekrano"
+
+#: lib/screenshooter-dialogs.c:952 src/main.c:57
+#: panel-plugin/screenshooter-plugin.c:316
+msgid "Take a screenshot of the entire screen"
+msgstr "Ekrankopii la tutan ekranon"
+
+#: lib/screenshooter-dialogs.c:961
+msgid "Active window"
+msgstr "Aktiva fenestro"
+
+#: lib/screenshooter-dialogs.c:964 src/main.c:99
+#: panel-plugin/screenshooter-plugin.c:321
+msgid "Take a screenshot of the active window"
+msgstr "Ekrankopii la aktivan fenestron"
+
+#: lib/screenshooter-dialogs.c:973
+msgid "Not supported in Wayland"
+msgstr "Ne subtenata en Wayland"
+
+#: lib/screenshooter-dialogs.c:984
+msgid "Select a region"
+msgstr "Elektu regionon"
+
+#: lib/screenshooter-dialogs.c:987
+msgid ""
+"Select a region to be captured by clicking a point of the screen without releasing the mouse button, dragging your mouse to the other corner of the region, and releasing the mouse button.\n"
+"\n"
+"Press Ctrl while dragging to move the region."
+msgstr "Elektu kopiotan regionon: alklaku punkton de la ekrano sen ellasi la musbutonon, ŝovu la muson al la alia angulo de la regiono kaj ellasu la musbutonon.\n\nPremu Stir dum la ŝovado por movi la regionon."
+
+#: lib/screenshooter-dialogs.c:1001
+msgid "<span weight=\"bold\" stretch=\"semiexpanded\">Options</span>"
+msgstr "<span weight=\"bold\" stretch=\"semiexpanded\">Opcioj</span>"
+
+#: lib/screenshooter-dialogs.c:1021
+msgid "Capture the mouse pointer"
+msgstr "Kopii la musmontrilon"
+
+#: lib/screenshooter-dialogs.c:1025
+msgid "Display the mouse pointer on the screenshot"
+msgstr "Montri la musmontrilon en la ekrankopio"
+
+#: lib/screenshooter-dialogs.c:1032
+msgid "Capture the window border"
+msgstr "Kopii la bordon de la fenestro"
+
+#: lib/screenshooter-dialogs.c:1037
+msgid ""
+"Display the window border on the screenshot.\n"
+"Disabling this option has no effect for CSD windows."
+msgstr "Montri la bordon de la fenestro en la ekrankopio.\nMalŝalto de ĉi tiu opcio ne efikas por CSD-fenestroj."
+
+#: lib/screenshooter-dialogs.c:1061
+msgid "<span weight=\"bold\" stretch=\"semiexpanded\">Delay before capturing</span>"
+msgstr "<span weight=\"bold\" stretch=\"semiexpanded\">Prokrasto antaŭ la kopiado</span>"
+
+#: lib/screenshooter-dialogs.c:1085
+msgid "Delay in seconds before the screenshot is taken"
+msgstr "Prokrasto en sekundoj antaŭ ol la ekrankopio estas farata"
+
+#: lib/screenshooter-dialogs.c:1088
+msgid "seconds"
+msgstr "sekundoj"
+
+#: lib/screenshooter-dialogs.c:1132
+msgid "_Back"
+msgstr "_Reen"
+
+#: lib/screenshooter-dialogs.c:1172
+msgid "<span weight=\"bold\" stretch=\"semiexpanded\">Action</span>"
+msgstr "<span weight=\"bold\" stretch=\"semiexpanded\">Ago</span>"
+
+#. Save option radio button
+#: lib/screenshooter-dialogs.c:1187
+msgid "Save"
+msgstr "Konservi"
+
+#: lib/screenshooter-dialogs.c:1193
+msgid "Save the screenshot to a file"
+msgstr "Konservi la ekrankopion en dosiero"
+
+#. Show in folder checkbox
+#: lib/screenshooter-dialogs.c:1197
+msgid "Show in Folder"
+msgstr "Montri en dosierujo"
+
+#: lib/screenshooter-dialogs.c:1204
+msgid "Shows the saved file in the folder"
+msgstr "Montras la konservitan dosieron en la dosierujo"
+
+#: lib/screenshooter-dialogs.c:1216
+msgid "Copy to the clipboard"
+msgstr "Kopii al la tondujo"
+
+#: lib/screenshooter-dialogs.c:1218
+msgid "Copy the screenshot to the clipboard so that it can be pasted later"
+msgstr "Kopii la ekrankopion al la tondujo, por ke eblu poste alglui ĝin"
+
+#: lib/screenshooter-dialogs.c:1232
+msgid "Open with:"
+msgstr "Malfermi per:"
+
+#: lib/screenshooter-dialogs.c:1240
+msgid "Open the screenshot with the chosen application"
+msgstr "Malfermi la ekrankopion per la elektita aplikaĵo"
+
+#: lib/screenshooter-dialogs.c:1259 src/main.c:72
+msgid "Application to open the screenshot"
+msgstr "Aplikaĵo por malfermi la ekrankopion"
+
+#: lib/screenshooter-dialogs.c:1273
+msgid "Custom Action:"
+msgstr "Propra ago:"
+
+#: lib/screenshooter-dialogs.c:1281
+msgid "Execute the selected custom action"
+msgstr "Plenumi la elektitan propran agon"
+
+#: lib/screenshooter-dialogs.c:1293
+msgid "Custom action to execute"
+msgstr "Plenumota propra ago"
+
+#: lib/screenshooter-dialogs.c:1316
+msgid "<span weight=\"bold\" stretch=\"semiexpanded\">Preview</span>"
+msgstr "<span weight=\"bold\" stretch=\"semiexpanded\">Antaŭrigardo</span>"
+
+#: lib/screenshooter-dialogs.c:1391
+msgid "Save screenshot as..."
+msgstr "Konservi ekrankopion kiel..."
+
+#: lib/screenshooter-dialogs.c:1484
+msgid "Preferences"
+msgstr "Agordoj"
+
+#: lib/screenshooter-dialogs.c:1509
+msgid "<span weight=\"bold\" stretch=\"semiexpanded\">Custom Actions</span>"
+msgstr "<span weight=\"bold\" stretch=\"semiexpanded\">Propraj agoj</span>"
+
+#: lib/screenshooter-dialogs.c:1529
+msgid ""
+"You can configure custom actions that will be available to handle "
+"screenshots after they are captured. You can find more examples in the <a "
+"href=\"https://docs.xfce.org/apps/xfce4-screenshooter/custom-"
+"actions#examples\">documentation</a>."
+msgstr "Vi povas agordi proprajn agojn, kiuj disponeblos por trakti ekrankopiojn post ilia farado. Vi trovos pliajn ekzemplojn en la <a href=\"https://docs.xfce.org/apps/xfce4-screenshooter/custom-actions#examples\">dokumentaro</a>."
+
+#: lib/screenshooter-dialogs.c:1559
+msgid "Custom Action"
+msgstr "Propra ago"
+
+#: lib/screenshooter-dialogs.c:1572
+msgid "Add custom action"
+msgstr "Aldoni propran agon"
+
+#: lib/screenshooter-dialogs.c:1579
+msgid "Remove selected custom action"
+msgstr "Forigi la elektitan propran agon"
+
+#. Add custom action name
+#: lib/screenshooter-dialogs.c:1601
+msgid "Name"
+msgstr "Nomo"
+
+#: lib/screenshooter-dialogs.c:1602
+msgid "Name of the action that will be displayed in Actions dialog"
+msgstr "Nomo de la ago, kiu estos montrata en la dialogo de agoj"
+
+#. Add custom action command
+#: lib/screenshooter-dialogs.c:1611
+msgid "Command"
+msgstr "Komando"
+
+#: lib/screenshooter-dialogs.c:1612
+msgid "Command that will be executed for this custom action"
+msgstr "Komando, kiu estos lanĉata por ĉi tiu propra ago"
+
+#: lib/screenshooter-dialogs.c:1619
+#, c-format
+msgid "Use %f as a placeholder for location of the screenshot captured"
+msgstr "Uzu %f kiel lokokupilon por la loko de la farita ekrankopio"
+
+#: lib/screenshooter-custom-actions.c:212
+msgid "Unable to execute the custom action"
+msgstr "Ne eblas plenumi la propran agon"
+
+#: lib/screenshooter-custom-actions.c:212
+msgid "Invalid custom action selected"
+msgstr "Nevalida propra ago elektita"
+
+#: lib/screenshooter-custom-actions.c:231
+#, c-format
+msgid "Failed to run the custom action %s: %s"
+msgstr "Malsukcesis plenumi la propran agon %s: %s"
+
+#: lib/screenshooter-format.c:31
+msgid "PNG File"
+msgstr "PNG-dosiero"
+
+#: lib/screenshooter-format.c:32
+msgid "JPEG File"
+msgstr "JPEG-dosiero"
+
+#: lib/screenshooter-format.c:33
+msgid "BMP File"
+msgstr "BMP-dosiero"
+
+#: lib/screenshooter-format.c:34
+msgid "WebP File"
+msgstr "WebP-dosiero"
+
+#: lib/screenshooter-format.c:35
+msgid "JPEG XL File"
+msgstr "JPEG XL-dosiero"
+
+#: lib/screenshooter-format.c:36
+msgid "AVIF File"
+msgstr "AVIF-dosiero"
+
+#: lib/screenshooter-utils.c:125
+msgid "Screenshooter"
+msgstr "Ekrankopiilo"
+
+#: lib/screenshooter-utils.c:131
+msgid "Copying to clipboard..."
+msgstr "Kopiado al la tondujo..."
+
+#: lib/screenshooter-utils.c:360
+#, c-format
+msgid ""
+"<b>The application could not be launched.</b>\n"
+"%s"
+msgstr "<b>Ne eblis lanĉi la aplikaĵon.</b>\n%s"
+
+#: lib/screenshooter-utils.c:440
+msgid "Error"
+msgstr "Eraro"
+
+#: lib/screenshooter-capture-wayland.c:198
+msgid "Failed to capture screencopy frame"
+msgstr "Malsukcesis kapti kadron de screencopy"
+
+#: lib/screenshooter-capture-wayland.c:230
+#: lib/screenshooter-capture-wayland.c:399
+msgid "Failed to create file descriptor"
+msgstr "Malsukcesis krei dosierpriskribilon"
+
+#: lib/screenshooter-capture-wayland.c:239
+#: lib/screenshooter-capture-wayland.c:408
+msgid "Failed to map memory"
+msgstr "Malsukcesis mapi memoron"
+
+#: lib/screenshooter-capture-wayland.c:308
+msgid "Failed to capture frame"
+msgstr "Malsukcesis kapti kadron"
+
+#: lib/screenshooter-capture-wayland.c:386
+msgid "Invalid buffer size"
+msgstr "Nevalida grando de bufro"
+
+#: lib/screenshooter-capture-wayland.c:392
+msgid "Supported format not found"
+msgstr "Subtenata formato ne trovita"
+
+#: lib/screenshooter-capture-wayland.c:420
+msgid "Failed to create buffer"
+msgstr "Malsukcesis krei bufron"
+
+#: lib/screenshooter-capture-wayland.c:467
+msgid "Required Wayland interfaces are missing"
+msgstr "Postulataj interfacoj de Wayland mankas"
+
+#: lib/screenshooter-capture-wayland.c:472
+msgid "Compositor is missing wl_shm"
+msgstr "Al la kunmetilo mankas wl_shm"
+
+#: lib/screenshooter-capture-wayland.c:477
+msgid ""
+"Compositor does not support wlr-screencopy-unstable-v1 nor ext-image-"
+"capture-source-v1/ext-image-copy-capture-v1"
+msgstr "La kunmetilo subtenas nek wlr-screencopy-unstable-v1 nek ext-image-capture-source-v1/ext-image-copy-capture-v1"
+
+#: lib/screenshooter-capture-wayland.c:588
+#, c-format
+msgid "Unsupported pixel format: 0x%x"
+msgstr "Nesubtenata formato de rastrumeroj: 0x%x"
+
+#: lib/screenshooter-capture-wayland.c:773
+msgid "Failed to capture"
+msgstr "Malsukcesis kapti"
+
+#: lib/screenshooter-capture-wayland.c:837
+msgid "The selected mode is not supported in Wayland"
+msgstr "La elektita reĝimo ne estas subtenata en Wayland"
+
+#: src/main.c:47
+msgid "Copy the screenshot to the clipboard"
+msgstr "Kopii la ekrankopion al la tondujo"
+
+#: src/main.c:52
+msgid "Delay in seconds before taking the screenshot"
+msgstr "Prokrasto en sekundoj antaŭ la farado de la ekrankopio"
+
+#: src/main.c:62
+msgid "Display the mouse on the screenshot"
+msgstr "Montri la musmontrilon en la ekrankopio"
+
+#: src/main.c:67
+msgid "Removes the window border from the screenshot"
+msgstr "Forigas la bordon de la fenestro el la ekrankopio"
+
+#: src/main.c:77 panel-plugin/screenshooter-plugin.c:326
+msgid ""
+"Select a region to be captured by clicking a point of the screen without "
+"releasing the mouse button, dragging your mouse to the other corner of the "
+"region, and releasing the mouse button."
+msgstr "Elektu kopiotan regionon: alklaku punkton de la ekrano sen ellasi la musbutonon, ŝovu la muson al la alia angulo de la regiono kaj ellasu la musbutonon."
+
+#: src/main.c:84
+msgid ""
+"File path or directory where the screenshot will be saved, accepts png, jpg "
+"and bmp extensions. webp, jxl and avif are only supported if their "
+"respective pixbuf loaders are installed."
+msgstr "Dosiervojo aŭ dosierujo, kie la ekrankopio estos konservita; akceptas la sufiksojn png, jpg kaj bmp. webp, jxl kaj avif estas subtenataj nur, se iliaj respektivaj pixbuf-ŝargiloj estas instalitaj."
+
+#: src/main.c:89
+msgid "Show the saved file in the folder."
+msgstr "Montri la konservitan dosieron en la dosierujo."
+
+#: src/main.c:94
+msgid "Version information"
+msgstr "Informoj pri versio"
+
+#: src/main.c:104
+msgid ""
+"Lists supported image formats, results can vary depending on installed "
+"pixbuf loaders"
+msgstr "Listigas subtenatajn bildoformatojn; la rezultoj povas varii depende de la instalitaj pixbuf-ŝargiloj"
+
+#: src/main.c:141
+#, c-format
+msgid "Conflicting options: --%s and --%s cannot be used at the same time.\n"
+msgstr "Konfliktantaj opcioj: --%s kaj --%s ne estas uzeblaj samtempe.\n"
+
+#: src/main.c:143
+#, c-format
+msgid ""
+"The --%s option is only used when --fullscreen, --window or --region is "
+"given. It will be ignored.\n"
+msgstr "La opcio --%s estas uzata nur, kiam --fullscreen, --window aŭ --region estas donita. Ĝi estos ignorata.\n"
+
+#: src/main.c:154
+#, c-format
+msgid ""
+"%s: %s\n"
+"Try %s --help to see a full list of available command line options.\n"
+msgstr "%s: %s\nProvu %s --help por vidi plenan liston de disponeblaj komandliniaj opcioj.\n"
+
+#: src/xfce4-screenshooter.desktop.in:5
+#: panel-plugin/screenshooter.desktop.in:5
+msgid ""
+"Take screenshots of the entire screen, of the active window or of a region"
+msgstr "Fari ekrankopiojn de la tuta ekrano, de la aktiva fenestro aŭ de regiono"
+
+#: src/xfce4-screenshooter.appdata.xml.in:10
+msgid "xfce4-screenshooter"
+msgstr "xfce4-screenshooter"
+
+#: src/xfce4-screenshooter.appdata.xml.in:11
+msgid "Application and panel plugin to take screenshots"
+msgstr "Aplikaĵo kaj panela kromprogramo por fari ekrankopiojn"
+
+#: src/xfce4-screenshooter.appdata.xml.in:14
+msgid ""
+"Allows you to capture the entire screen, the active window or a selected "
+"region. You can set the delay that elapses before the screenshot is taken "
+"and the action that will be done with the screenshot: save it to a file, "
+"copy it to the clipboard, open it using another application, or use your "
+"creativity with custom actions."
+msgstr "Ebligas al vi kopii la tutan ekranon, la aktivan fenestron aŭ elektitan regionon. Vi povas agordi la prokraston antaŭ la farado de la ekrankopio kaj la agon farotan pri ĝi: konservi ĝin en dosiero, kopii ĝin al la tondujo, malfermi ĝin per alia aplikaĵo, aŭ uzi vian kreemon per propraj agoj."
